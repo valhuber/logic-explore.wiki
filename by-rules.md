@@ -4,7 +4,7 @@
 
 ### Declaring Rules
 Rules are declared with function calls -
-see [nw-rules-bank}(https://github.com/valhuber/logic-explore/blob/master/nw/nw_logic/nw_rules_bank.py)].
+see [nw-rules-bank](https://github.com/valhuber/logic-explore/blob/master/nw/nw_logic/nw_rules_bank.py)].
 
 Note you can code completion enables you to discover
 and code rules in IDEs.
@@ -21,7 +21,7 @@ provides functions for rule definition.  These "deposit" the rules in the
 Rule classes are in the [rule_type](https://github.com/valhuber/logic-explore/tree/master/logic_engine/rule_type)
 package.  Instances of these are what is deposited in the RuleBank.
 
-The [rule_bank}(https://github.com/valhuber/logic-explore/blob/master/logic_engine/rule_bank/rule_bank.py)]
+The [rule_bank](https://github.com/valhuber/logic-explore/blob/master/logic_engine/rule_bank/rule_bank.py)
 is a singleton, which maintains the rules by table.
 
 `rule_bank_withdraw` and `rule_back_deposit` are essentially
