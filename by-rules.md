@@ -1,5 +1,20 @@
 # By Rules
 
+## Assumptions
+Rules are associated with Mapped Tables and their Columns.  You can think of
+them as extensions to the (logical) schema, or your sqlalchemy `models` class
+definitions.
+
+Rules are intended to govern derivations / constraints as transactions
+are committed ("transaction logic"), as well as other actions such
+as starting processes / sending mail or messages as a result of a
+transaction.
+
+Transaction logic does not address:
+* sqlalchemy mass updates
+* sqlalchemy updates not using Mapped Class (ie., "raw sql")
+* updates made outside sqlalchemy
+
 ## Usage
 
 ### Declaring Rules

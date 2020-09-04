@@ -1,7 +1,7 @@
 # By Code
 
 
-# Logic Specifications (recap)
+## Logic Specifications (recap)
 The logic requirements can be summarized in the
 following rule-based specification:
 ```
@@ -22,7 +22,7 @@ and rollup to AmountTotal / Balance to check CreditLimit
 * **Ship / Unship an Order (Adjust Balance) -** when an Order's DateShippped
 is changed, adjust the Customers balance
 
-# Add Order: Check Credit
+## Add Order: Check Credit
 
 Here we focus on placing an
 order, and checking credit. The focus here
@@ -37,22 +37,9 @@ registers the listeners.
 
 These forward `before_flush` events to `nw_logic/order_details_code.py` and
 `nw_logic/order_code.py` ([code here](https://github.com/valhuber/logic-explore/blob/master/nw/nw_logic/order_code.py)).
-Observe:
-* the service to get an old_row, so you can code
-things like `if a_row.ShippedDate != an_old_row.ShippedDate:`
 
-# Ship / Unship an Order: Adjust Balance
 
-The focus here is on **old values** - we need
-to see what the DataShipped *was*, and
-what it is changed *to*:
-* If it changed from empty to shipped, we need to decrease the balance.
-* If it changed from shipped to empty, we decrease the balance.
-
-Flow is as described above, reaching `nw_logic/order_logic.py`
-Note the call to `logic_engine/util.get_old_row`.
-
-## Adjustment Logic
+### Adjustment Logic
 Adjustments require we access/update rows that were not in the dirty list.
 Observations
 * for attached parents (like customer, arising
@@ -65,4 +52,17 @@ from the `add_order` test)
    * add them to the session
    * and explicitly invoke their update logic
    (`customer_update(customer, old_customer, a_session)`)
+   
+   
+## Ship / Unship an Order: Adjust Balance
 
+Here we explore **old values** - we need
+to see what the `ShippedDate` *was*, and
+what it is changed *to*:
+* If it changed from empty to shipped, we need to decrease the balance.
+* If it changed from shipped to empty, we decrease the balance.
+
+Observe the service to get an old_row, so you can code
+things like `if a_row.ShippedDate != an_old_row.ShippedDate:`
+Flow is as described above, reaching `nw_logic/order_logic.py`
+Note the call to `logic_engine/util.get_old_row`.
